@@ -58,8 +58,32 @@ angular.module('firstApp', ['ionic'])
           }
     })
 ````
-### Step Three: Update `index.html` to include `service.js` with `itemsList` object
-### Step Four: Update `FirstController` to get data objects from service
+### Step Three: Update `FirstController` to get data objects from service
+
+We can remove the functions and variables from the earlier exercises. Here we have the controller simplified such that it is using the service `MyDataService`, which is passed in as a parameter to the controller function, to get the data for the view.
+
+Since we have introduced the `$q` library and promises we now need to manage the result or returned value from the promise. we do that using the `then(function(){}, function error(_err){})` pattern.
+
+````Javascript
+MyDataService.getAllItems().then(function (_data) 
+   // THIS IS CALLED WHEN THE PROMISE IS RESOLVED, ACCEPTED
+}, function error(_error){
+   // THIS IS CALLED WHEN THE PROMISE IS REJECTED
+});
+````
+In this simple example, we are not going to handle the error condition so the code you will need to added to the `app.js` file inside of the controller is below, please notice the code from the previous example has been removed
+````Javascript
+.controller('FirstController', function ($scope, MyDataService) {
+    /* BODY OF CONTROLLER - ADD CODE HERE */
+
+    $scope.itemsList = [];
+
+    MyDataService.getAllItems().then(function (_data) {
+        $scope.itemsList = _data;
+    });
+});
+````
+> More information on Promises as a software pattern here [Promises in AngularJS, Explained as a Cartoon](http://andyshora.com/promises-angularjs-explained-as-cartoon.html)
 
 When you run the application, you should get a view that looks similar to the image below.
 
@@ -72,7 +96,7 @@ Final Source of Working Application
 
 ````HTML
 <!DOCTYPE html>
-<html  ng-app="firstApp">
+<html ng-app="firstApp">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="initial-scale=1, maximum-scale=1, 
@@ -82,22 +106,31 @@ Final Source of Working Application
     <!-- include the javascript app.js source file -->
     <script src="app.js"></script>
 </head>
+
 <body ng-controller="FirstController">
-   <!-- add some ionic style with header -->
-   <ion-header-bar class="bar-royal">
+    <!-- add some ionic style with header -->
+    <ion-header-bar class="bar-royal">
         <h1 class="title">Home Page Title</h1>
-   </ion-header-bar>
-   <!-- ionic content area -->
-   <ion-content class="padding">
-      <ion-list>
-         <!-- add a section header -->
-         <ion-item class="item-divider">List of Objects</ion-item>
+    </ion-header-bar>
+    <!-- ionic content area -->
+    <ion-content class="padding">
+        <ion-list>
+            <!-- add a section header -->
+            <ion-item class="item-divider">List of Objects</ion-item>
             <!-- iterate thru each item in the list, use $index as item identifier -->
             <ion-item ng-repeat="item in itemsList track by $index">
-            {{$index}} - {{item.name}} - {{item.room}}
+                {{$index}} - {{item.name}} - {{item.room}}
             </ion-item>
-      </ion-list>
-   </ion-content>
+        </ion-list>
+        <ion-item>
+            <Button class="button" ng-click="getOneItemBtnClicked()">
+                Get Item By ID
+            </Button>
+            <Button class="button" ng-click="getAllItemsBtnClicked()">
+                Reset List
+            </Button>
+        </ion-item>
+    </ion-content>
 </body>
 </html>
 ````
@@ -131,31 +164,31 @@ angular.module('firstApp', ['ionic'])
             "room": "Dining Room"
         });
 
-// these are functions exposed to public
-return {
-    /**
-     * returns all of the data
-     */
-    getAllItems: function () {
-        var deferred = $q.defer();
-        setTimeout(function () {
-            deferred.resolve(itemsList);
-        }, 500);
-        return deferred.promise;
-    },
-    /**
-     * Gets item by specific id
-     * @param   {Number}  _itemId index in the array
-     * @returns {Promise}
-     */
-    getItemById: function (_itemId) {
-        var deferred = $q.defer();
-        setTimeout(function () {
-            deferred.resolve(itemsList[_itemId]);
-        }, 1000);
-        return deferred.promise;
-    }
-}
+        // these are functions exposed to public
+        return {
+            /**
+             * returns all of the data
+             */
+            getAllItems: function () {
+                var deferred = $q.defer();
+                setTimeout(function () {
+                    deferred.resolve(itemsList);
+                }, 500);
+                return deferred.promise;
+            },
+            /**
+             * Gets item by specific id
+             * @param   {Number}  _itemId index in the array
+             * @returns {Promise}
+             */
+            getItemById: function (_itemId) {
+                var deferred = $q.defer();
+                setTimeout(function () {
+                    deferred.resolve(itemsList[_itemId]);
+                }, 1000);
+                return deferred.promise;
+            }
+        }
 
     })
     .controller('FirstController', function ($scope, MyDataService) {
@@ -164,21 +197,25 @@ return {
         $scope.itemsList = [];
 
         // this function is exposed to view
-        $scope.handleButtonClick = function () {
-            alert("User Clicked Me");
+        $scope.getOneItemBtnClicked = function () {
+            var objectId = prompt("Please enter object ID", "");
+            if (objectId != null) {
+                MyDataService.getItemById(objectId).then(function (_data) {
+                    $scope.itemsList = [_data];
+                });
+            }
         }
 
-        $scope.myName = "Aaron Saunders"
-
-        $scope.fullName = {
-            "first": "Aaron",
-            "last": "Saunders"
-        };
+        $scope.getAllItemsBtnClicked = function () {
+            MyDataService.getAllItems().then(function (_data) {
+                $scope.itemsList = _data;
+            });
+        }
 
         MyDataService.getAllItems().then(function (_data) {
             $scope.itemsList = _data;
         });
 
-
     });
+
 ````
