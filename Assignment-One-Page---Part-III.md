@@ -74,7 +74,7 @@ The `Button` is defined in the Ionic Framework components documentation. We will
 ````
 
 When you refresh your page in the browser's, your browser should look similar to the image below
-![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-21 21.41.39.png)
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-21 22.07.27.png)
 
 
 Final Source of Working Application
@@ -107,10 +107,10 @@ Final Source of Working Application
           </p>
       </ion-item>
       <ion-item>
-   <!-- button goes here -->
-      <button class="button button-stable">
+         <!-- button goes here -->
+         <button class="button button-stable">
             Click Me Please!
-      </button>
+         </button>
       </ion-item>
    </ion-content>
 </body>
