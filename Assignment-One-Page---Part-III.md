@@ -41,15 +41,40 @@ In part three, we will add a Ionic Framwork UI components and styles to applicat
 </body>
 </html>
 ````
-When you refresh your page in the browers, your browser should look similar to the image below
-()[images/Screenshot 2015-09-21 21.41.39.png]
+When you refresh your page in the browser's, your browser should look similar to the image below
 ![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-21 21.41.39.png)
 
-### Step Two: Modify `app.js` to include the controller of the application. 
+### Step Three: Modify `index.html` to include an Ionic styled button
 
-The `controller` contains the business logic, variable and data that pertains to the `$scope` of the element that the `controller` was assigned to.
+We will separate the content area that contains the `$scope` variable into two seperate sections, one for the variables above and another for the new button using the ionic `item` class.
+````HTML
+   <!-- ionic content area -->
+   <ion-content class="padding">
+       <ion-item>
+          <p>this should display Aaron Saunders -   {{ myName }}</p>
+          <p>
+          this should display Aaron -   {{ fullName.first }} <br/>
+          this should display Saunders -   {{ fullName.last }}
+          </p>
+      </ion-item>
+      <ion-item>
+      <!-- button goes here -->
+      </ion-item>
+   </ion-content>
+````
+The `Button` is defined in the Ionic Framework components documentation. We will have the button respond to clicks in the next section but for now lets focus on getting in rendered in the html view. Use the code below to render the button.
 
-Since the `angular.module` returns an object, we can add the controller to the module that is returned using this syntax.
+````HTML
+   <ion-item>
+   <!-- button goes here -->
+      <button class="button button-stable" ng-click="buttonClicked()">
+            Click Me Please!
+      </button>
+   </ion-item>
+````
+
+
+
 
 ````Javascript
 // this will be the javascript file to hold
