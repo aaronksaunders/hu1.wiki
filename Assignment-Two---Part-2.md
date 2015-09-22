@@ -67,6 +67,11 @@ Since we have introduced the `$q` library and promises we now need to manage the
 ````Javascript
 MyDataService.getAllItems().then(function (_data) 
    // THIS IS CALLED WHEN THE PROMISE IS RESOLVED, ACCEPTED
+
+  return someOtherPromise(_data);
+}).then(function(_otherData) {
+   // THIS IS CALLED WHEN THE someOtherPromise IS RESOLVED, ACCEPTED
+
 }, function error(_error){
    // THIS IS CALLED WHEN THE PROMISE IS REJECTED
 });
