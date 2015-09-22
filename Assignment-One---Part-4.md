@@ -25,7 +25,7 @@ Add the code below to have the button call the `$scope` function `handleButtonCl
 
 ### Step Two: Modify `app.js` to include the new function
 
-The same way that we need to add the variables we wanted to have access in the view to the `$scope` object, we must do the same with the functions we want access to. Since the `ng-click` needs access to the `handleButtonClicked` function, we must add it to the `$scope`. See the code below.
+The same way that we need to add the variables we wanted to have access in the view to the `$scope` object, we must do the same with the functions we want access to. Since the `ng-click` needs access to the `handleButtonClick` function, we must add it to the `$scope`. See the code below.
 
 ````Javascript
 // this will be the javascript file to hold
@@ -36,7 +36,7 @@ angular.module('firstApp',['ionic'])
   /* BODY OF CONTROLLER - ADD CODE HERE */
 
     // this function is exposed to view
-    $scope.handleButtonClicked = function() {
+    $scope.handleButtonClick = function() {
         alert("User Clicked Me");
     }
 
@@ -103,7 +103,7 @@ angular.module('firstApp',['ionic'])
   /* BODY OF CONTROLLER - ADD CODE HERE */
 
     // this function is exposed to view
-    $scope.handleButtonClicked = function() {
+    $scope.handleButtonClick = function() {
         alert("User Clicked Me");
     }
 
