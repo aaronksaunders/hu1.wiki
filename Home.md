@@ -1,5 +1,11 @@
-Welcome to the hu1 wiki!
+Welcome to the Ionic Framework - Just Enough Wiki
+==
+##This content assumes the following
+* You have a basic understanding of HTML and CSS
+* You have a basic understanding of Javascript, See [CodeAcademy content](https://www.codecademy.com/tracks/javascript) to understand what the expected base is.
+* You have reviewed the Egghead.io Videos on [New to AngularJS? Start Learning Here](https://egghead.io/articles/new-to-angularjs-start-learning-here); there is additional free content available on the site but [New to AngularJS? Start Learning Here Series](https://egghead.io/articles/new-to-angularjs-start-learning-here) is the base I am assuming the reader has. I strongly encourage you to pay for the additional content if you intend on doing a lot of AngularJS development, it is a worthwhile investment.
 
+## The Content
 * [Assignment One - Part 1](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-1)
 * [Assignment One - Part 2](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-2)
 * [Assignment One - Part 3](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-3)
