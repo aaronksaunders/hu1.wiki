@@ -94,6 +94,7 @@ Final Source of Working Application
 ````
 
 `app.js`
+````Javascript
 // this will be the javascript file to hold
 // all of the code for my first app
 // create the angular module
