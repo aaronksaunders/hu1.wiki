@@ -60,3 +60,121 @@ angular.module('firstApp', ['ionic'])
 ````
 ### Step Three: Update `index.html` to include `service.js` with `itemsList` object
 ### Step Four: Update `FirstController` to get data objects from service
+
+
+Final Source of Working Application
+===
+`index.html`
+
+````HTML
+<!DOCTYPE html>
+<html  ng-app="firstApp">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1, 
+                   user-scalable=no, width=device-width">
+    <link href="http://code.ionicframework.com/1.0.0/css/ionic.min.css" rel="stylesheet">
+    <script src="http://code.ionicframework.com/1.0.0/js/ionic.bundle.js"></script>
+    <!-- include the javascript app.js source file -->
+    <script src="app.js"></script>
+</head>
+<body ng-controller="FirstController">
+   <!-- add some ionic style with header -->
+   <ion-header-bar class="bar-royal">
+        <h1 class="title">Home Page Title</h1>
+   </ion-header-bar>
+   <!-- ionic content area -->
+   <ion-content class="padding">
+      <ion-list>
+         <!-- add a section header -->
+         <ion-item class="item-divider">List of Objects</ion-item>
+            <!-- iterate thru each item in the list, use $index as item identifier -->
+            <ion-item ng-repeat="item in itemsList track by $index">
+            {{$index}} - {{item.name}} - {{item.room}}
+            </ion-item>
+      </ion-list>
+   </ion-content>
+</body>
+</html>
+````
+
+`app.js`
+````Javascript
+// this will be the javascript file to hold all of the code for my first app
+// create the angular module
+angular.module('firstApp', ['ionic'])
+    .service('MyDataService', function ($q) {
+        // Setup data
+        var itemsList = [];
+        itemsList.push({
+            "name": "big screen TV",
+            "room": "Basement"
+        });
+        itemsList.push({
+            "name": "Xbox One",
+            "room": "Basement"
+        });
+        itemsList.push({
+            "name": "Ice Maker",
+            "room": "Kitchen"
+        });
+        itemsList.push({
+            "name": "China Cabinet",
+            "room": "Dining Room"
+        });
+        itemsList.push({
+            "name": "Formal Dinning Set",
+            "room": "Dining Room"
+        });
+
+// these are functions exposed to public
+return {
+    /**
+     * returns all of the data
+     */
+    getAllItems: function () {
+        var deferred = $q.defer();
+        setTimeout(function () {
+            deferred.resolve(itemsList);
+        }, 500);
+        return deferred.promise;
+    },
+    /**
+     * Gets item by specific id
+     * @param   {Number}  _itemId index in the array
+     * @returns {Promise}
+     */
+    getItemById: function (_itemId) {
+        var deferred = $q.defer();
+        setTimeout(function () {
+            deferred.resolve(itemsList[_itemId]);
+        }, 1000);
+        return deferred.promise;
+    }
+}
+
+    })
+    .controller('FirstController', function ($scope, MyDataService) {
+        /* BODY OF CONTROLLER - ADD CODE HERE */
+
+        $scope.itemsList = [];
+
+        // this function is exposed to view
+        $scope.handleButtonClick = function () {
+            alert("User Clicked Me");
+        }
+
+        $scope.myName = "Aaron Saunders"
+
+        $scope.fullName = {
+            "first": "Aaron",
+            "last": "Saunders"
+        };
+
+        MyDataService.getAllItems().then(function (_data) {
+            $scope.itemsList = _data;
+        });
+
+
+    });
+````
