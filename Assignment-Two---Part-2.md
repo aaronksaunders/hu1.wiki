@@ -18,8 +18,8 @@ angular.module('firstApp', ['ionic'])
 ````
 ### Step Two: Create functions to hold logic for new service module
 
-Introduction of concept of promises with the `$q` library
-   [https://docs.angularjs.org/api/ng/service/$q](https://docs.angularjs.org/api/ng/service/$q)
+> Introduction of concept of promises with the `$q` library
+>    [https://docs.angularjs.org/api/ng/service/$q](https://docs.angularjs.org/api/ng/service/$q)
 
 We need two functions in our service, one to get all of the items in the list and the other to get individual items from the list, `getAllItems()` and `getItemById`. In this example we will simulate the asynchronous calls by using a timeout before returning the data. In most situations you will be accessing data remotely and it will be asynchronous, promises with the `$q` library help us to manage this.
 
@@ -60,6 +60,10 @@ angular.module('firstApp', ['ionic'])
 ````
 ### Step Three: Update `index.html` to include `service.js` with `itemsList` object
 ### Step Four: Update `FirstController` to get data objects from service
+
+When you run the application, you should get a view that looks similar to the image below.
+
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-22 11.27.34.png)
 
 
 Final Source of Working Application
