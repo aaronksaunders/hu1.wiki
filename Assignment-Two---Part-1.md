@@ -56,19 +56,65 @@ Our data that we will display in the list is a JSON object with two properties, 
    </ion-content>
 </body>
 ````
-### Step Three: Update `index.html` to include Ionic List styles & components
+### Step Three: Update `app.js` to include `$scope` variable for the view
 
-Add the code below to have the button call the `$scope` function `handleButtonClick` when the user clicks the button. We will add the function in the `controller` `FirstController` that we created in the second part of this exercise. The the elements below are contained in the parent element `<body ng-controller="FirstController">` adding the function to `FirstController` will make this work.
+We are going to do this in two steps so the code is prepared for the next assignment. So we will first create the variable to hold the data. Since this data needs to be visible in the view, we need to create a `$scope` variable.
 
-````HTML
-<body ng-controller="FirstController">
-  <!-- some code removed here for purpose of example -->
-   <ion-item>
-   <!-- button goes here -->
-      <button class="button button-stable"
-              ng-click="handleButtonClick()">
-            Click Me Please!
-      </button>
-   </ion-item>
-</body>
+````Javascript
+$scope.itemsList = [];
+````
+Next we want to have a function that can be called to set the data in `$scope.itemsList` so we will add a function called `populateList` that will added items to the array.
+
+````Javascript
+   /**
+   * fills the itemsList variable with data to be displayed on the page
+   */
+   function populateList() {
+      $scope.itemsList.push({"name":"big screen TV", "room":"Basement"});
+      $scope.itemsList.push({"name":"Xbox One", "room":"Basement"});
+      $scope.itemsList.push({"name":"Ice Maker", "room":"Kitchen"});
+      $scope.itemsList.push({"name":"China Cabinet", "room":"Dining Room"});
+   }
+````
+Finally we will call the function in the controller to get the data to display in the view
+
+````Javascript
+   // call function to populate list
+   populateList();
+````
+
+````Javascript
+// this will be the javascript file to hold all of the code for my first app
+// create the angular module
+angular.module('firstApp',['ionic'])
+.controller('FirstController', function($scope) {
+  /* BODY OF CONTROLLER - ADD CODE HERE */
+
+    $scope.itemsList = [];
+
+    // this function is exposed to view
+    $scope.handleButtonClick = function() {
+        alert("User Clicked Me");
+    }
+
+   $scope.myName = "Aaron Saunders"
+
+   $scope.fullName = {
+      "first" : "Aaron",
+      "last"  : "Saunders"
+   };
+
+   /**
+   * fills the itemsList variable with data to be displayed on the page
+   */
+   function populateList() {
+      $scope.itemsList.push({"name":"big screen TV", "room":"Basement"});
+      $scope.itemsList.push({"name":"Xbox One", "room":"Basement"});
+      $scope.itemsList.push({"name":"Ice Maker", "room":"Kitchen"});
+      $scope.itemsList.push({"name":"China Cabinet", "room":"Dining Room"});
+   }
+
+   // call function to populate list
+   populateList();
+});
 ````
