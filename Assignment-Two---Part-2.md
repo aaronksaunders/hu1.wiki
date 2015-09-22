@@ -89,6 +89,9 @@ When you run the application, you should get a view that looks similar to the im
 
 ![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-22 11.27.34.png)
 
+### Step Four: Update `FirstController` to get single object from service
+
+### Step Five: Update `index.html` to get one item and then reset the list
 
 Final Source of Working Application
 ===
