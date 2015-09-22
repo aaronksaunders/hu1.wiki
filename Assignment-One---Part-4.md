@@ -49,7 +49,8 @@ angular.module('firstApp',['ionic'])
 });
 ````
 When you refresh your page in the browser and click the button, your browser should look similar to the image below
-![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-21 21.41.39.png)
+
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-21 22.37.49.png)
 
 
 Final Source of Working Application
