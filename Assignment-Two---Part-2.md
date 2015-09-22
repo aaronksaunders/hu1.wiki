@@ -128,6 +128,7 @@ Final Source of Working Application
             <!-- iterate thru each item in the list, use $index as item identifier -->
             <ion-item ng-repeat="item in itemsList track by $index">
                 {{$index}} - {{item.name}} - {{item.room}}
+                <p>Item = {{item | json}} $index= {{$index}}</p>
             </ion-item>
         </ion-list>
         <ion-item>
