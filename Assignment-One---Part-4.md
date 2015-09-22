@@ -8,6 +8,8 @@ In part four please see angularjs documentation for additional information in `n
 
 ### Step One: Modify `index.html` to include `ng-click`
 
+Add the code below to have the button call the `$scope` function `handleButtonClick` when the user clicks the button. We will add the function in the `controller` `FirstController` that we created in the second part of this exercise. The the elements below are contained in the parent element `<body ng-controller="FirstController">` adding the function to `FirstController` will make this work.
+
 ````HTML
  <ion-item>
     <!-- button goes here -->
