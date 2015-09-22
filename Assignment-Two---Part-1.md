@@ -87,7 +87,7 @@ Finally we will call the function in the controller to get the data to display i
 When you run the application, you should get a view that looks similar to the image below.
 
 
-![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-21 22.37.49.png)
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-22 11.03.45.png)
 
 
 Final Source of Working Application
