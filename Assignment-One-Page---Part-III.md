@@ -42,6 +42,8 @@ In part three, we will add a Ionic Framwork UI components and styles to applicat
 </html>
 ````
 When you refresh your page in the browers, your browser should look similar to the image below
+()[images/Screenshot 2015-09-21 21.41.39.png]
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-21 21.41.39.png)
 
 ### Step Two: Modify `app.js` to include the controller of the application. 
 
