@@ -19,9 +19,11 @@ angular.module('firstApp', ['ionic'])
 ### Step Two: Create functions to hold logic for new service module
 
 Introduction of concept of promises with the `$q` library
-[https://docs.angularjs.org/api/ng/service/$q](https://docs.angularjs.org/api/ng/service/$q)
+   [https://docs.angularjs.org/api/ng/service/$q](https://docs.angularjs.org/api/ng/service/$q)
 
-We need two functions in our service, one to get all of the items in the list and the other to get individual items from the list, `getAllItems()` and `getItemById`
+We need two functions in our service, one to get all of the items in the list and the other to get individual items from the list, `getAllItems()` and `getItemById`. In this example we will simulate the asynchronous calls by using a timeout before returning the data. In most situations you will be accessing data remotely and it will be asynchronous, promises with the `$q` library help us to manage this.
+
+In our service we will need access to the `$q` library so it must be passed in as a parameter
 
 ````Javascript
 // this will be the javascript file to hold all of the code for my first app
