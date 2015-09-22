@@ -99,11 +99,19 @@ Final Source of Working Application
    </ion-header-bar>
    <!-- ionic content area -->
    <ion-content class="padding">
-       <p>this should display Aaron Saunders -   {{ myName }}</p>
-       <p>
-       this should display Aaron -   {{ fullName.first }} <br/>
-       this should display Saunders -   {{ fullName.last }}
-      </p>
+       <ion-item>
+          <p>this should display Aaron Saunders -   {{ myName }}</p>
+          <p>
+          this should display Aaron -   {{ fullName.first }} <br/>
+          this should display Saunders -   {{ fullName.last }}
+          </p>
+      </ion-item>
+      <ion-item>
+   <!-- button goes here -->
+      <button class="button button-stable">
+            Click Me Please!
+      </button>
+      </ion-item>
    </ion-content>
 </body>
 </html>
