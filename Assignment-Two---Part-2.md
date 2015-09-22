@@ -5,6 +5,50 @@ Please see AngularJS documentation for additional information on Services
 > [https://docs.angularjs.org/guide/services](https://docs.angularjs.org/guide/services)
 
 ### Step One: Update `app.js` to include new service module in app
-### Step Two: Create `service.js` to hold logic for new service module
+````Javascript
+// this will be the javascript file to hold all of the code for my first app
+// create the angular module
+angular.module('firstApp', ['ionic'])
+    .service('MyDataService', function () {
+        // CODE GOES HERE
+    })
+    .controller('FirstController', function ($scope) {
+       // CODE GOES HERE
+    });
+````
+### Step Two: Create functions to hold logic for new service module
+````Javascript
+// this will be the javascript file to hold all of the code for my first app
+// create the angular module
+angular.module('firstApp', ['ionic'])
+    .service('MyDataService', function () {
+        // CODE GOES HERE
+        // these are functions exposed to public
+        return {
+            /**
+            * returns all of the data
+            */
+            getAllItems: function () {
+                var deferred = $q.defer();
+                setTimeout(function () {
+                    deferred.resolve(itemsList);
+                }, 500);
+                return deferred.promise;
+            },
+            /**
+            * Gets item by specific id
+            * @param   {Number}  _itemId index in the array
+            * @returns {Promise}
+            */
+            getItemById: function (_itemId) {
+                var deferred = $q.defer();
+                setTimeout(function () {
+                    deferred.resolve(itemsList[_itemId]);
+                }, 1000);
+                return deferred.promise;
+            }
+          }
+    })
+````
 ### Step Three: Update `index.html` to include `service.js` with `itemsList` object
 ### Step Four: Update `FirstController` to get data objects from service
