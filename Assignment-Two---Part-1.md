@@ -60,6 +60,8 @@ Our data that we will display in the list is a JSON object with two properties, 
 
 We are going to do this in two steps so the code is prepared for the next assignment. So we will first create the variable to hold the data. Since this data needs to be visible in the view, we need to create a `$scope` variable.
 
+The code below is added to the controller `FirstController` since that controller is bound to the `body` element in the view, `index.html` file.
+
 ````Javascript
 $scope.itemsList = [];
 ````
@@ -82,6 +84,8 @@ Finally we will call the function in the controller to get the data to display i
    // call function to populate list
    populateList();
 ````
+When you run the application, you should get a view that looks similar to the image below.
+
 
 ````Javascript
 // this will be the javascript file to hold all of the code for my first app
