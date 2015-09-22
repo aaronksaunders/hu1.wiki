@@ -17,11 +17,17 @@ angular.module('firstApp', ['ionic'])
     });
 ````
 ### Step Two: Create functions to hold logic for new service module
+
+Introduction of concept of promises with the `$q` library
+[https://docs.angularjs.org/api/ng/service/$q](https://docs.angularjs.org/api/ng/service/$q)
+
+We need two functions in our service, one to get all of the items in the list and the other to get individual items from the list, `getAllItems()` and `getItemById`
+
 ````Javascript
 // this will be the javascript file to hold all of the code for my first app
 // create the angular module
 angular.module('firstApp', ['ionic'])
-    .service('MyDataService', function () {
+    .service('MyDataService', function ($q) {
         // CODE GOES HERE
         // these are functions exposed to public
         return {
