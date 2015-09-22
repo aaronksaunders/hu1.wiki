@@ -58,6 +58,7 @@ angular.module('firstApp', ['ionic'])
           }
     })
 ````
+Please take the time to review the `$q` library to understand how promises work. In the example above in order to simulate the behavior of the `$http` clients
 ### Step Three: Update `FirstController` to get data objects from service
 
 We can remove the functions and variables from the earlier exercises. Here we have the controller simplified such that it is using the service `MyDataService`, which is passed in as a parameter to the controller function, to get the data for the view.
@@ -67,11 +68,6 @@ Since we have introduced the `$q` library and promises we now need to manage the
 ````Javascript
 MyDataService.getAllItems().then(function (_data) 
    // THIS IS CALLED WHEN THE PROMISE IS RESOLVED, ACCEPTED
-
-  return someOtherPromise(_data);
-}).then(function(_otherData) {
-   // THIS IS CALLED WHEN THE someOtherPromise IS RESOLVED, ACCEPTED
-
 }, function error(_error){
    // THIS IS CALLED WHEN THE PROMISE IS REJECTED
 });
