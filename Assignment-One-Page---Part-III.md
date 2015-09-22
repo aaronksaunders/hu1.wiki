@@ -67,75 +67,15 @@ The `Button` is defined in the Ionic Framework components documentation. We will
 ````HTML
    <ion-item>
    <!-- button goes here -->
-      <button class="button button-stable" ng-click="buttonClicked()">
+      <button class="button button-stable">
             Click Me Please!
       </button>
    </ion-item>
 ````
 
+When you refresh your page in the browser's, your browser should look similar to the image below
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-21 21.41.39.png)
 
-
-
-````Javascript
-// this will be the javascript file to hold
-// all of the code for my first app
-// create the angular module
-angular.module('firstApp',['ionic'])
-.controller('FirstController', function($scope) {
-});
-````
-Notice the removal of the semi-colon at the end of the angular.module and the period added to the start of the `controller` definition.
-
-The code above creates the angular JS module that the application's code will be included in; and then adds an angular `controller` named `FirstController` to the angularJS application `firstApp`.
-
-### Step Three: Modify `app.js` to include a $scope variable in the newly created controller 
-
-````Javascript
-.controller('FirstController', function($scope) {
-/* BODY OF CONTROLLER - ADD CODE HERE */
-});
-````
-the `$scope` is provided to the controller for assigning objects and functions that can be accessible in the view, or `html` page associated with the specific `controller`. 
-
-To add a variable do the following
-````Javascript
-$scope.myName = "Aaron Saunders"
-````
-Since remember that this is javascript and we can create javascript object using JSON format, we can also do the following to create a `$scope` variable `fullName` with a proper `first` and `last`.
-````Javascript
-$scope.fullName = {
-   "first" : "Aaron",
-   "last"  : "Saunders"
-};
-````
-The completed controller should look like this
-````Javascript
-.controller('FirstController', function($scope) {
-/* BODY OF CONTROLLER - ADD CODE HERE */
-
-   $scope.myName = "Aaron Saunders"
-
-   $scope.fullName = {
-      "first" : "Aaron",
-      "last"  : "Saunders"
-   };
-});
-````
-Now that we have created the `$scope` variables, let add them to in the view.
-
-### Step Four: Modify `index.html` to show the value of the $scope variable
-
-When including the `$scope` variables in the page, there is no need to include `$scope` just include the name of the variable enclosed in the angulars brackets `{{}}` which tell angular to evaluate the contents of the brackets. In the code below I added the lines to display the variable created in the controller
-
-````HTML
-<body ng-controller="FirstController"> <!-- ADDED ATTRIBUTE HERE -->
-   <p>this should display Aaron Saunders -   {{ myName }}</p>
-   <p>
-   this should display Aaron -   {{ fullName.first }} <br/>
-   this should display Saunders -   {{ fullName.last }}
-   </p>
-</body>
-````
 
 Final Source of Working Application
 ===
