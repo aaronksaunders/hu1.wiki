@@ -88,16 +88,78 @@ This API has a specific format of the data that is returned, understanding the f
 ```
 based on the format of the data, to get the user first and last name we need to focus on the `user` object that is returned in the result set.
 ```Javascript
-    user: {
-      gender: "female",
-      name: {
-        title: "ms",
-        first: "manuela",
-        last: "velasco"
-      },
+user: {
+   gender: "female",
+   name: {
+      title: "ms",
+      first: "manuela",
+      last: "velasco"
+  }
+},
 ```
+
 So to get the name, we would need Javascript code like this
 ```Javascript
 var firstName = user.name.first;
 var lastName = user.name.last;
+```
+Also note the the `$http` service returns additional information with the response, beyond the data provided by the API. For example the API call above returns a complete JSON object that looks like the code below.
+```Javascript
+{
+  "data": {
+    "results": [
+      {
+        "user": {
+          "gender": "female",
+          "name": {
+            "title": "mrs",
+            "first": "lucy",
+            "last": "daniels"
+          },
+          "location": {
+            "street": "4214 washington ave",
+            "city": "brisbane",
+            "state": "victoria",
+            "zip": 81509
+          },
+          "email": "lucy.daniels@example.com",
+          "username": "bluepeacock740",
+          "password": "daddy",
+          "salt": "CawZQ37B",
+          "md5": "4db5e91f45087f1a902e9e634f40ebc1",
+          "sha1": "2486790cce62d590f132a4c408a3b5b9854e5aa8",
+          "sha256": "12d1418781275f6623113d24b5f9b5e15065af98c373a84320c8bebe2288bbb3",
+          "registered": 1388853967,
+          "dob": 1340762785,
+          "phone": "06-0677-5893",
+          "cell": "0492-052-272",
+          "TFN": "677168406",
+          "picture": {
+            "large": "https://randomuser.me/api/portraits/women/92.jpg",
+            "medium": "https://randomuser.me/api/portraits/med/women/92.jpg",
+            "thumbnail": "https://randomuser.me/api/portraits/thumb/women/92.jpg"
+          }
+        }
+      }
+    ],
+    "nationality": "AU",
+    "seed": "5cae2428f8a7be8800",
+    "version": "0.7"
+  },
+  "status": 200,
+  "config": {
+    "method": "GET",
+    "transformRequest": [
+      null
+    ],
+    "transformResponse": [
+      null
+    ],
+    "url": "https://randomuser.me/api/",
+    "headers": {
+      "Accept": "application/json, text/plain, */*"
+    }
+  },
+  "statusText": "OK"
+}
 ```
