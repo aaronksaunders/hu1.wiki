@@ -67,11 +67,14 @@ $scope.itemsList = [];
 ````
 Next we want to have a function that can be called to set the data in `$scope.itemsList` so we will add a function called `populateList` that will added items to the array.
 
+For the javascript beginner, `push` just adds the object to the array, [see documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) 
+
 ````Javascript
    /**
    * fills the itemsList variable with data to be displayed on the page
    */
    function populateList() {
+      // adds a new element (specified JSON object) to $scope.itemsList
       $scope.itemsList.push({"name":"big screen TV", "room":"Basement"});
       $scope.itemsList.push({"name":"Xbox One", "room":"Basement"});
       $scope.itemsList.push({"name":"Ice Maker", "room":"Kitchen"});
