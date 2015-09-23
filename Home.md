@@ -7,16 +7,16 @@ Welcome to the Ionic Framework - Just Enough Wiki
 
 ## The Content
 #### Build a Basic App
-* [Assignment One - Part 1](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-1)
-* [Assignment One - Part 2](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-2)
-* [Assignment One - Part 3](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-3)
-* [Assignment One - Part 4](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-4)
+* [1.1 Assignment One - Part 1](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-1)
+* [1.2 Assignment One - Part 2](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-2)
+* [1.3 Assignment One - Part 3](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-3)
+* [1.4 Assignment One - Part 4](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-4)
 
 #### Working with Services
-* [Assignment Two - Part 1](https://github.com/aaronksaunders/hu1/wiki/Assignment-Two---Part-1)
-* [Assignment Two - Part 2](https://github.com/aaronksaunders/hu1/wiki/Assignment-Two---Part-2)
+* [2.1 Assignment Two - Part 1](https://github.com/aaronksaunders/hu1/wiki/Assignment-Two---Part-1)
+* [2.2 Assignment Two - Part 2](https://github.com/aaronksaunders/hu1/wiki/Assignment-Two---Part-2)
 
 #### Working with Remote Services - $http
-* [Assignment Three - Part 1](https://github.com/aaronksaunders/hu1/wiki/Assignment-Three---Part-1)
-* [Assignment Three - Part 2](https://github.com/aaronksaunders/hu1/wiki/Assignment-Three---Part-2)
-* [Assignment Three - Part 3](https://github.com/aaronksaunders/hu1/wiki/Assignment-Three---Part-3)
+* [3.1 Assignment Three - Part 1](https://github.com/aaronksaunders/hu1/wiki/Assignment-Three---Part-1)
+* [3.2 Assignment Three - Part 2](https://github.com/aaronksaunders/hu1/wiki/Assignment-Three---Part-2)
+* [3.3 Assignment Three - Part 3](https://github.com/aaronksaunders/hu1/wiki/Assignment-Three---Part-3)
