@@ -159,12 +159,11 @@ $scope.getOneItemBtnClicked = function () {
 }
 ```
 
-### Step Five: Update `index.html` to get one item and then reset the list
+### Step Five: Update `index.html` to get one item and to also reset the list
 
 Finally we will connect the two new functions to the view by adding new buttons and associating the buttons `ng-click` actions to the new functions we created.
 
 Replace the contents of  the `ion-content` element with the following html
-
 ```HTML
 <ion-list>
     <!-- add a section header -->
@@ -185,6 +184,7 @@ Replace the contents of  the `ion-content` element with the following html
     </Button>
 </ion-item>
 ```
+When you run the application, you should see something similar to the images below.
 
 Final Source of Working Application
 ===
