@@ -18,7 +18,7 @@ Welcome to the Ionic Framework - Just Enough Wiki
 * [Assignment Two - Part 2](https://github.com/aaronksaunders/hu1/wiki/Assignment-Two---Part-2)
 * [Assignment Two - Part 3](https://github.com/aaronksaunders/hu1/wiki/Assignment-Two---Part-3)
 
-#### Working with Remote Services - Parse.com
+#### Working with Remote Services - $http
 * [Assignment Three - Part 1](https://github.com/aaronksaunders/hu1/wiki/Assignment-Three---Part-1)
 * [Assignment Three - Part 2](https://github.com/aaronksaunders/hu1/wiki/Assignment-Three---Part-2)
 * [Assignment Three - Part 3](https://github.com/aaronksaunders/hu1/wiki/Assignment-Three---Part-3)
