@@ -2,7 +2,7 @@ Here we will build a simple app to demonstrate integrating with the angular $htt
 
 >Please review the [documentation on angular `$http`](https://docs.angularjs.org/api/ng/service/$http). Also please review the [documentation and videos on `$http` provided by Ionic](http://www.appcamp.io/courses/networking) 
 
-Step One: Create app.js to include service module & controller app
+###Step One: Create app.js to include service module & controller app
 
 ```Javascript
 // this will be the javascript file to hold all of the code for my first app
@@ -16,7 +16,7 @@ angular.module('serviceTestApp', ['ionic'])
     });
 ```
 
-Step Two: Modify `MyHttpService` to get some data
+###Step Two: Modify `MyHttpService` to get some data
 
 In this example we will use the [randomuser.me API](https://randomuser.me/) to get complex JSON object with user information to display in a list. Please review the [randomuser.me API](https://randomuser.me/) documentation for additional details that are beyond the scope of this material.
 
@@ -42,7 +42,70 @@ Using the `$http` service with this API is as simple as specifying the url to ge
 })
 ```
 
-Step Three: Discuss the JSON object that is returned
+###Step Three: Discuss the JSON object that is returned from `$http` Service
+Also note the the `$http` service returns additional information with the response, beyond the data provided by the API. For example the API call above returns a complete JSON object that looks like the code below.
+```Javascript
+{
+  "data": {
+    "results": [
+      {
+        "user": {
+          "gender": "female",
+          "name": {
+            "title": "mrs",
+            "first": "lucy",
+            "last": "daniels"
+          },
+          "location": {
+            "street": "4214 washington ave",
+            "city": "brisbane",
+            "state": "victoria",
+            "zip": 81509
+          },
+          "email": "lucy.daniels@example.com",
+          "username": "bluepeacock740",
+          "password": "daddy",
+          "salt": "CawZQ37B",
+          "md5": "4db5e91f45087f1a902e9e634f40ebc1",
+          "sha1": "2486790cce62d590f132a4c408a3b5b9854e5aa8",
+          "sha256": "12d1418781275f6623113d24b5f9b5e15065af98c373a84320c8bebe2288bbb3",
+          "registered": 1388853967,
+          "dob": 1340762785,
+          "phone": "06-0677-5893",
+          "cell": "0492-052-272",
+          "TFN": "677168406",
+          "picture": {
+            "large": "https://randomuser.me/api/portraits/women/92.jpg",
+            "medium": "https://randomuser.me/api/portraits/med/women/92.jpg",
+            "thumbnail": "https://randomuser.me/api/portraits/thumb/women/92.jpg"
+          }
+        }
+      }
+    ],
+    "nationality": "AU",
+    "seed": "5cae2428f8a7be8800",
+    "version": "0.7"
+  },
+  "status": 200,
+  "config": {
+    "method": "GET",
+    "transformRequest": [
+      null
+    ],
+    "transformResponse": [
+      null
+    ],
+    "url": "https://randomuser.me/api/",
+    "headers": {
+      "Accept": "application/json, text/plain, */*"
+    }
+  },
+  "statusText": "OK"
+}
+```
+For the purposes of the list display we only need the `data.results` object which is an array of objects discussed below.
+
+###Step Four: Discuss the Part or the Object we need for the UI
 
 This API has a specific format of the data that is returned, understanding the format of the JSON object will help with rendering the results in `index.html`.
 
@@ -103,63 +166,87 @@ So to get the name, we would need Javascript code like this
 var firstName = user.name.first;
 var lastName = user.name.last;
 ```
-Also note the the `$http` service returns additional information with the response, beyond the data provided by the API. For example the API call above returns a complete JSON object that looks like the code below.
+
+Final Source of Working Application
+===
+`index.html`
+```HTML
+<!DOCTYPE html>
+<html ng-app="serviceTestApp">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1, 
+                   user-scalable=no, width=device-width">
+    <link href="http://code.ionicframework.com/1.0.0/css/ionic.min.css" rel="stylesheet">
+    <script src="http://code.ionicframework.com/1.0.0/js/ionic.bundle.js"></script>
+    <!-- include the javascript app.js source file -->
+    <script src="app.js"></script>
+</head>
+
+<body ng-controller="MainController">
+    <!-- add some ionic style with header -->
+    <ion-header-bar class="bar-royal">
+        <h1 class="title">Random User $http</h1>
+    </ion-header-bar>
+    <!-- ionic content area -->
+    <ion-content class="padding">
+        <ion-list>
+            <!-- add a section header -->
+            <ion-item class="item-divider">Some Users</ion-item>
+            <!-- iterate thru the list, use data.user.registered as item identifier -->
+            <ion-item ng-repeat="data in userList track by data.user.registered ">
+                <div>{{data.user.registered}}</div>
+                <div style="text-transform:capitalize;">
+                    {{data.user.name.first }} {{data.user.name.last}}
+                </div>
+            </ion-item>
+        </ion-list>
+    </ion-content>
+</body>
+</html>
+```
+
+`app.js`
 ```Javascript
-{
-  "data": {
-    "results": [
-      {
-        "user": {
-          "gender": "female",
-          "name": {
-            "title": "mrs",
-            "first": "lucy",
-            "last": "daniels"
-          },
-          "location": {
-            "street": "4214 washington ave",
-            "city": "brisbane",
-            "state": "victoria",
-            "zip": 81509
-          },
-          "email": "lucy.daniels@example.com",
-          "username": "bluepeacock740",
-          "password": "daddy",
-          "salt": "CawZQ37B",
-          "md5": "4db5e91f45087f1a902e9e634f40ebc1",
-          "sha1": "2486790cce62d590f132a4c408a3b5b9854e5aa8",
-          "sha256": "12d1418781275f6623113d24b5f9b5e15065af98c373a84320c8bebe2288bbb3",
-          "registered": 1388853967,
-          "dob": 1340762785,
-          "phone": "06-0677-5893",
-          "cell": "0492-052-272",
-          "TFN": "677168406",
-          "picture": {
-            "large": "https://randomuser.me/api/portraits/women/92.jpg",
-            "medium": "https://randomuser.me/api/portraits/med/women/92.jpg",
-            "thumbnail": "https://randomuser.me/api/portraits/thumb/women/92.jpg"
-          }
+// this will be the javascript file to hold all of the code for my first app
+// create the angular module
+angular.module('serviceTestApp', ['ionic'])
+    .service('MyHttpService', function ($http) {
+
+        // these are functions exposed to public
+        return {
+            /**
+             * returns all of the data
+             */
+            getAllUsers: function () {
+                return $http.get('https://randomuser.me/api/?results=20');
+            }
         }
-      }
-    ],
-    "nationality": "AU",
-    "seed": "5cae2428f8a7be8800",
-    "version": "0.7"
-  },
-  "status": 200,
-  "config": {
-    "method": "GET",
-    "transformRequest": [
-      null
-    ],
-    "transformResponse": [
-      null
-    ],
-    "url": "https://randomuser.me/api/",
-    "headers": {
-      "Accept": "application/json, text/plain, */*"
-    }
-  },
-  "statusText": "OK"
-}
+
+    })
+    .controller('MainController', function ($scope, MyHttpService) {
+        /* BODY OF CONTROLLER - ADD CODE HERE */
+
+        $scope.itemsList = [];
+
+
+        /**
+         * calls the service to get the data to populate the list
+         * 
+         * this function is NOT exposed to view
+         */
+        function populateList() {
+            MyHttpService.getAllUsers().then(function (_data) {
+                $scope.userList = _data.data.results;
+            }, function error(_error) {
+                alert("Error", _error);
+            });
+        }
+
+        // To initialize the view, call populateList when controller
+        // starts
+        populateList();
+
+    });
 ```
