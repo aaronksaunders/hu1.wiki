@@ -21,7 +21,7 @@ angular.module('firstApp', ['ionic'])
 > Introduction of concept of promises with the `$q` library
 >    [https://docs.angularjs.org/api/ng/service/$q](https://docs.angularjs.org/api/ng/service/$q)
 
-We need two functions in our service, one to get all of the items in the list and the other to get individual items from the list, `getAllItems()` and `getItemById`. In this example we will simulate the asynchronous calls by using a timeout before returning the data. In most situations you will be accessing data remotely and it will be asynchronous, promises with the `$q` library help us to manage this.
+We need two functions in our service, one to get all of the items in the list and the other to get individual items from the list, `getAllItems()` and `getItemById()`. In this example we will simulate the asynchronous calls by using a timeout before returning the data. In most situations you will be accessing data remotely and it will be asynchronous, promises with the `$q` library help us to manage this.
 
 In our service we will need access to the `$q` library so it must be passed in as a parameter
 
@@ -51,7 +51,11 @@ angular.module('firstApp', ['ionic'])
             getItemById: function (_itemId) {
                 var deferred = $q.defer();
                 setTimeout(function () {
-                    deferred.resolve(itemsList[_itemId]);
+                    if (_itemId > itemsList.length || (_itemId < 0)) {
+                        deferred.reject("Invalid Object Id");
+                    } else {
+                        deferred.resolve(itemsList[_itemId]);
+                    } 
                 }, 1000);
                 return deferred.promise;
             }
@@ -90,7 +94,70 @@ When you run the application, you should get a view that looks similar to the im
 
 ![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-22 11.27.34.png)
 
-### Step Four: Update `FirstController` to get single object from service
+### Step Four: Update `FirstController` to support additional actions
+In the service, we have a function to get all items, and a function to get an individual item; we have already utilized `MyDataService.getAllItems()` now lets update the application so we can reset the list using that function.
+
+Lets wrap the call in a new private function called `populateList()`, that function will be called when the controller first starts and also when the user clicks a button to refresh the list.
+
+Update the controller in the `app.js` file to the following:
+```Javascript
+.controller('FirstController', function ($scope, MyDataService) {
+
+    $scope.itemsList = [];
+
+    /**
+     * called when user click button in ui to refresh the list
+     * 
+     * this function is exposed to view
+     */
+    $scope.getAllItemsBtnClicked = function () {
+        populateList();
+    }
+
+    /**
+     * calls the service to get the data to populate the list
+     * 
+     * this function is NOT exposed to view
+     */
+    function populateList() {
+        MyDataService.getAllItems().then(function (_data) {
+            $scope.itemsList = _data;
+        });
+    }
+
+    // To initialize the view, call populateList when controller
+    // starts
+    populateList();
+
+});
+```
+Next up we need to add a new function to handle getting the individual item, this function will use the `MyDataService.getItemById()` function. I this function we will use the [javascript prompt function](https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt) to get the user to enter an object id to be passed to the function call as a parameter.
+
+We will use the error path of the promise returned from the function call to `MyDataService.getItemById()` to alert the user if a bad id was entered.
+
+Update the controller in the `app.js` file to include the following new function:
+```Javascript
+// 
+/**
+ * called when user click button to get one item based
+ * on the items id
+ * 
+ * this function is exposed to view
+ */
+$scope.getOneItemBtnClicked = function () {
+    var objectId = prompt("Please enter object ID", "");
+    if (objectId != null) {
+        // call service to get data
+        MyDataService.getItemById(objectId).then(function (_data) {
+            // promise resolved with data
+            $scope.itemsList = [_data];
+        }, function error(_error) {
+            // error trying to get data
+            alert("Error accessing data " + _error);
+        });
+    }
+}
+```
 
 ### Step Five: Update `index.html` to get one item and then reset the list
 
