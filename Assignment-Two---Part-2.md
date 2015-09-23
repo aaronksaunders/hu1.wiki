@@ -152,7 +152,7 @@ $scope.getOneItemBtnClicked = function () {
             // promise resolved with data
             $scope.itemsList = [_data];
         }, function error(_error) {
-            // error trying to get data
+            // error trying to get data, promise rejected
             alert("Error accessing data " + _error);
         });
     }
@@ -160,6 +160,31 @@ $scope.getOneItemBtnClicked = function () {
 ```
 
 ### Step Five: Update `index.html` to get one item and then reset the list
+
+Finally we will connect the two new functions to the view by adding new buttons and associating the buttons `ng-click` actions to the new functions we created.
+
+Replace the contents of  the `ion-content` element with the following html
+
+```HTML
+<ion-list>
+    <!-- add a section header -->
+    <ion-item class="item-divider">List of Objects</ion-item>
+    <!-- iterate thru each item in the list, use $index as item identifier -->
+    <ion-item ng-repeat="item in itemsList track by $index">
+        {{$index}} - {{item.name}} - {{item.room}}
+        <p>Item = {{item | json}} $index= {{$index}}</p>
+    </ion-item>
+    <ion-item class="item-divider">Actions</ion-item>
+</ion-list>
+<ion-item>
+    <Button class="button" ng-click="getOneItemBtnClicked()">
+        Get Item By ID
+    </Button>&nbsp;
+    <Button class="button" ng-click="getAllItemsBtnClicked()">
+        Reset List
+    </Button>
+</ion-item>
+```
 
 Final Source of Working Application
 ===
@@ -258,7 +283,11 @@ angular.module('firstApp', ['ionic'])
             getItemById: function (_itemId) {
                 var deferred = $q.defer();
                 setTimeout(function () {
-                    deferred.resolve(itemsList[_itemId]);
+                    if (_itemId > itemsList.length || (_itemId < 0)) {
+                        deferred.reject("Invalid Object Id");
+                    } else {
+                        deferred.resolve(itemsList[_itemId]);
+                    } 
                 }, 1000);
                 return deferred.promise;
             }
