@@ -186,6 +186,17 @@ Replace the contents of  the `ion-content` element with the following html
 ```
 When you run the application, you should see something similar to the images below.
 
+#####List View
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-22 22.02.07.png)
+#####Prompt to Select Specific Item by Id
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-22 22.02.31.png)
+#####List View with One Item Selected
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-22 22.02.51.png)
+#####Prompt to Select Specific Item by Bad Id
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-22 22.03.11.png)
+#####Error Message From Rejected Promise
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-22 22.03.24.png)
+
 Final Source of Working Application
 ===
 `index.html`
@@ -193,6 +204,7 @@ Final Source of Working Application
 ````HTML
 <!DOCTYPE html>
 <html ng-app="firstApp">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="initial-scale=1, maximum-scale=1, 
@@ -218,11 +230,12 @@ Final Source of Working Application
                 {{$index}} - {{item.name}} - {{item.room}}
                 <p>Item = {{item | json}} $index= {{$index}}</p>
             </ion-item>
+            <ion-item class="item-divider">Actions</ion-item>
         </ion-list>
         <ion-item>
             <Button class="button" ng-click="getOneItemBtnClicked()">
                 Get Item By ID
-            </Button>
+            </Button>&nbsp;
             <Button class="button" ng-click="getAllItemsBtnClicked()">
                 Reset List
             </Button>
@@ -240,8 +253,6 @@ angular.module('firstApp', ['ionic'])
     .service('MyDataService', function ($q) {
         // Setup data
         var itemsList = [];
-
-       // adds a new element (specified JSON object) to itemsList
         itemsList.push({
             "name": "big screen TV",
             "room": "Basement"
@@ -287,38 +298,62 @@ angular.module('firstApp', ['ionic'])
                         deferred.reject("Invalid Object Id");
                     } else {
                         deferred.resolve(itemsList[_itemId]);
-                    } 
+                    }
                 }, 1000);
                 return deferred.promise;
             }
         }
 
     })
-    .controller('FirstController', function ($scope, MyDataService) {
-        /* BODY OF CONTROLLER - ADD CODE HERE */
+.controller('FirstController', function ($scope, MyDataService) {
+    /* BODY OF CONTROLLER - ADD CODE HERE */
 
-        $scope.itemsList = [];
+    $scope.itemsList = [];
 
-        // this function is exposed to view
-        $scope.getOneItemBtnClicked = function () {
-            var objectId = prompt("Please enter object ID", "");
-            if (objectId != null) {
-                MyDataService.getItemById(objectId).then(function (_data) {
-                    $scope.itemsList = [_data];
-                });
-            }
-        }
+// 
+/**
+ * called when user click button to get one item based
+ * on the items id
+ * 
+ * this function is exposed to view
+ */
+$scope.getOneItemBtnClicked = function () {
+    var objectId = prompt("Please enter object ID", "");
+    if (objectId != null) {
+        // call service to get data
+        MyDataService.getItemById(objectId).then(function (_data) {
+            // promise resolved with data
+            $scope.itemsList = [_data];
+        }, function error(_error) {
+            // error trying to get data
+            alert("Error accessing data " + _error);
+        });
+    }
+}
 
-        $scope.getAllItemsBtnClicked = function () {
-            MyDataService.getAllItems().then(function (_data) {
-                $scope.itemsList = _data;
-            });
-        }
+    /**
+     * called when user click button in ui to refresh the list
+     * 
+     * this function is exposed to view
+     */
+    $scope.getAllItemsBtnClicked = function () {
+        populateList();
+    }
 
+    /**
+     * calls the service to get the data to populate the list
+     * 
+     * this function is NOT exposed to view
+     */
+    function populateList() {
         MyDataService.getAllItems().then(function (_data) {
             $scope.itemsList = _data;
         });
+    }
 
-    });
+    // To initialize the view, call populateList when controller
+    // starts
+    populateList();
 
+});
 ````
