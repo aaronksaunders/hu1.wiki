@@ -2,7 +2,7 @@ Here we will build a simple app to demonstrate integrating with the angular $htt
 
 >Please review the [documentation on angular `$http`](https://docs.angularjs.org/api/ng/service/$http). Also please review the [documentation and videos on `$http` provided by Ionic](http://www.appcamp.io/courses/networking) 
 
-###Step One: Create app.js to include service module & controller app
+### Step One: Create app.js to include service module & controller app
 
 ```Javascript
 // this will be the javascript file to hold all of the code for my first app
@@ -16,7 +16,7 @@ angular.module('serviceTestApp', ['ionic'])
     });
 ```
 
-###Step Two: Modify `MyHttpService` to get some data
+### Step Two: Modify `MyHttpService` to get some data
 
 In this example we will use the [randomuser.me API](https://randomuser.me/) to get complex JSON object with user information to display in a list. Please review the [randomuser.me API](https://randomuser.me/) documentation for additional details that are beyond the scope of this material.
 
@@ -42,7 +42,7 @@ Using the `$http` service with this API is as simple as specifying the url to ge
 })
 ```
 
-###Step Three: Discuss the JSON object that is returned from `$http` Service
+### Step Three: Discuss the JSON object returned from `$http` Service
 Also note the the `$http` service returns additional information with the response, beyond the data provided by the API. For example the API call above returns a complete JSON object that looks like the code below.
 ```Javascript
 {
@@ -105,7 +105,7 @@ Also note the the `$http` service returns additional information with the respon
 ```
 For the purposes of the list display we only need the `data.results` object which is an array of objects discussed below.
 
-###Step Four: Discuss the Part or the Object we need for the UI
+###Step Four: Discuss Part of Object Needed for UI
 
 This API has a specific format of the data that is returned, understanding the format of the JSON object will help with rendering the results in `index.html`.
 
@@ -166,6 +166,54 @@ So to get the name, we would need Javascript code like this
 var firstName = user.name.first;
 var lastName = user.name.last;
 ```
+###Step Five: Update controller in `app.js` to use the service
+
+```Javascript
+.controller('MainController', function ($scope, MyHttpService) {
+    /* BODY OF CONTROLLER - ADD CODE HERE */
+
+    $scope.itemsList = [];
+
+
+    /**
+     * calls the service to get the data to populate the list
+     * 
+     * this function is NOT exposed to view
+     */
+    function populateList() {
+        MyHttpService.getAllUsers().then(function (_data) {
+            $scope.userList = _data.data.results;
+        }, function error(_error) {
+            alert("Error", _error);
+        });
+    }
+
+    // To initialize the view, call populateList when controller
+    // starts
+    populateList();
+
+});
+```
+
+###Step Five: Update view in `index.html` to render users
+
+```HTML
+<ion-list>
+    <!-- add a section header -->
+    <ion-item class="item-divider">Some Users</ion-item>
+    <!-- iterate thru the list, use data.user.registered as item identifier -->
+    <ion-item ng-repeat="data in userList track by data.user.registered ">
+        <!-- display the field being used as the id -->
+        <div>{{data.user.registered}}</div>
+        <!-- css styling to capitalize the user names -->
+        <div style="text-transform:capitalize;">
+            <!-- display the first and last name -->
+            {{data.user.name.first }} {{data.user.name.last}}
+        </div>
+    </ion-item>
+</ion-list>
+```
+
 This is what the application should look like when complete, the names displayed will vary for each run of the test application
 
 ![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-23 00.23.59.png)
