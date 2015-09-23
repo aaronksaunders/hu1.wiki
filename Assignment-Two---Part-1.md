@@ -154,6 +154,7 @@ angular.module('firstApp',['ionic'])
    * fills the itemsList variable with data to be displayed on the page
    */
    function populateList() {
+      // adds a new element (specified JSON object) to $scope.itemsList
       $scope.itemsList.push({"name":"big screen TV", "room":"Basement"});
       $scope.itemsList.push({"name":"Xbox One", "room":"Basement"});
       $scope.itemsList.push({"name":"Ice Maker", "room":"Kitchen"});
