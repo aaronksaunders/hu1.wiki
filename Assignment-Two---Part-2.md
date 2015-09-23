@@ -58,7 +58,7 @@ angular.module('firstApp', ['ionic'])
           }
     })
 ````
-Please take the time to review the `$q` library to understand how promises work. In the example above in order to simulate the behavior of the `$http` clients
+Please take the time to review the `$q` library to understand how promises work. In the example above in order to simulate the behavior of the `$http` clients we are using [`setTimeout`](https://developer.mozilla.org/en-US/docs/Web/API/WindowTimers/setTimeout) to simulate a delay like you would get from a request to  server.
 ### Step Three: Update `FirstController` to get data objects from service
 
 We can remove the functions and variables from the earlier exercises. Here we have the controller simplified such that it is using the service `MyDataService`, which is passed in as a parameter to the controller function, to get the data for the view.
@@ -148,6 +148,8 @@ angular.module('firstApp', ['ionic'])
     .service('MyDataService', function ($q) {
         // Setup data
         var itemsList = [];
+
+       // adds a new element (specified JSON object) to itemsList
         itemsList.push({
             "name": "big screen TV",
             "room": "Basement"
