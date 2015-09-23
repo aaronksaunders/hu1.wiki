@@ -11,7 +11,6 @@ Welcome to the Ionic Framework - Just Enough Wiki
 * [Assignment One - Part 2](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-2)
 * [Assignment One - Part 3](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-3)
 * [Assignment One - Part 4](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-4)
-* [Assignment One - Part 5](https://github.com/aaronksaunders/hu1/wiki/Assignment-One---Part-5)
 
 #### Working with Services
 * [Assignment Two - Part 1](https://github.com/aaronksaunders/hu1/wiki/Assignment-Two---Part-1)
