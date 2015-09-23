@@ -166,6 +166,9 @@ So to get the name, we would need Javascript code like this
 var firstName = user.name.first;
 var lastName = user.name.last;
 ```
+This is what the application should look like when complete, the names displayed will vary for each run of the test application
+
+![](https://github.com/aaronksaunders/hu1/blob/master/images/Screenshot 2015-09-23 00.23.59.png)
 
 Final Source of Working Application
 ===
