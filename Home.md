@@ -22,5 +22,5 @@ Welcome to the Ionic Framework - Just Enough Wiki
 * [3.3 Assignment Three - Part 3](https://github.com/aaronksaunders/hu1/wiki/3.3-Assignment-Three---Part-3)
 
 #### Working with UI-Router
-* [4.1 Brief Overview of UI Router](https://github.com/aaronksaunders/hu1/wiki/4.1-Brief-Overview-of-UI-Router)
+* [4.1 Brief Overview of UI Router](4.1-Brief-Overview-of-UI-Router)
 * [4.2 Modify Remote Services App To Support UI Router](4.2-Modify-Remote-Services-App-To-Support-UI-Router)
