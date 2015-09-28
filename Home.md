@@ -23,4 +23,4 @@ Welcome to the Ionic Framework - Just Enough Wiki
 
 #### Working with UI-Router
 * [4.1 Brief Overview of UI Router](https://github.com/aaronksaunders/hu1/wiki/4.1-Brief-Overview-of-UI-Router)
-* [4.1 Modifyin Remote Services App To Support UI Router](https://github.com/aaronksaunders/hu1/wiki/4.2-Supporting-UI-Router)
+* [4.2 Modify Remote Services App To Support UI Router](https://github.com/aaronksaunders/hu1/wiki/4.2-Supporting-UI-Router)
