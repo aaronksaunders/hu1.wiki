@@ -7,19 +7,19 @@ Welcome to the Ionic Framework - Just Enough Wiki
 
 ## The Content
 #### Build a Basic App
-* [1.1 Assignment One - Part 1](https://github.com/aaronksaunders/hu1/wiki/1.1-Assignment-One---Part-1)
-* [1.2 Assignment One - Part 2](https://github.com/aaronksaunders/hu1/wiki/1.2-Assignment-One---Part-2)
-* [1.3 Assignment One - Part 3](https://github.com/aaronksaunders/hu1/wiki/1.3-Assignment-One---Part-3)
-* [1.4 Assignment One - Part 4](https://github.com/aaronksaunders/hu1/wiki/1.4-Assignment-One---Part-4)
+* [1.1 Your First AngularJS Application](1.1-Your-First-AngularJS-Application)
+* [1.2 Using $scope Variables in Your Application](1.2-Using-$scope-Variables-in-Your-Application)
+* [1.3 Using Ionic Framework Components & CSS](1.3-Using-Ionic-Framework-Components-&-CSS)
+* [1.4 More $scope and Using ng-click](1.4-More-$scope-and-Using-ng-click)
 
 #### Working with Services
-* [2.1 Assignment Two - Part 1](https://github.com/aaronksaunders/hu1/wiki/2.1-Assignment-Two---Part-1)
-* [2.2 Assignment Two - Part 2](https://github.com/aaronksaunders/hu1/wiki/2.2-Assignment-Two---Part-2)
+* [2.1 Using ng-repeat in Ionic ListView](2.1-Using-ng-repeat-in-Ionic-ListView)
+* [2.2 Intro to Using An AngularJS Service to Manage Data](2.2-Intro-to-Using-An-AngularJS-Service-to-Manage-Data)
 
 #### Working with Remote Services - $http
-* [3.1 Assignment Three - Part 1](https://github.com/aaronksaunders/hu1/wiki/3.1-Assignment-Three---Part-1)
-* [3.2 Assignment Three - Part 2](https://github.com/aaronksaunders/hu1/wiki/3.2-Assignment-Three---Part-2)
-* [3.3 Assignment Three - Part 3](https://github.com/aaronksaunders/hu1/wiki/3.3-Assignment-Three---Part-3)
+* [3.1 Creating a Basic $http Service Using Randomuser.me](3.1-Creating-a-Basic-$http-Service-Using-Randomuser.me)
+* [3.2 Setting up an Application in Parse.com](3.2-Setting-up-an-Application-in-Parse.com)
+* [3.3 Using Parse.com in an $http Service](3.3-Using-Parse.com-in-an-$http-Service)
 
 #### Working with UI-Router
 * [4.1 Brief Overview of UI Router](4.1-Brief-Overview-of-UI-Router)
