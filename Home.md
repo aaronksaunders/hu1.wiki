@@ -24,3 +24,4 @@ Welcome to the Ionic Framework - Just Enough Wiki
 #### Working with UI-Router
 * [4.1 Brief Overview of UI Router](4.1-Brief-Overview-of-UI-Router)
 * [4.2 Modify Remote Services App To Support UI Router](4.2-Modify-Remote-Services-App-To-Support-UI-Router)
+* [4.3 An Approach to Authentication Flow with UI-Router](4.3-An-Approach-to-Authentication-Flow-with-UI-Router)
