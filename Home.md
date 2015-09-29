@@ -27,6 +27,6 @@ Welcome to the Ionic Framework - Just Enough Wiki
 * [4.3 An Approach to Authentication Flow with UI-Router](4.3-An-Approach-to-Authentication-Flow-with-UI-Router)
 
 #### Working with the Device & Plugins
-* [5.1 Introduction to Plugins - ActionSheet](5.1-Introduction-to-Plugins---ActionSheet)
-* [5.2 Using Plugins Together - Camera](5.2 Using Plugins Together - Camera)
-* [5.3 Lights, Camera, ActionSheet - Saving Photos Using the Service](5.3 Lights, Camera, ActionSheet - Saving Photos Using the Service)
+* [5.1 Introduction to Plugins - ActionSheet](5.1-Introduction-to-Plugins,-Using-ActionSheet)
+* [5.2 Using Plugins Together - Camera](5.2-Using-Plugins-Together,-ActionSheet-&-Camera)
+* [5.3 Lights, Camera, ActionSheet - Saving Photos Using the Service](5.3-Lights,-Camera,-ActionSheet---Saving-Photos-Using-the-ParseService)
