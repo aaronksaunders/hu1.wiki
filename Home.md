@@ -25,3 +25,8 @@ Welcome to the Ionic Framework - Just Enough Wiki
 * [4.1 Brief Overview of UI Router](4.1-Brief-Overview-of-UI-Router)
 * [4.2 Modify Remote Services App To Support UI Router](4.2-Modify-Remote-Services-App-To-Support-UI-Router)
 * [4.3 An Approach to Authentication Flow with UI-Router](4.3-An-Approach-to-Authentication-Flow-with-UI-Router)
+
+#### Working with the Device & Plugins
+* [5.1 Introduction to Plugins - ActionSheet]()
+* [5.2 Using Plugins Together - Camera]()
+* [5.3 Lights, Camera, ActionSheet - Saving Photos Using the Service]()
