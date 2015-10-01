@@ -1,3 +1,4 @@
+![](https://github.com/aaronksaunders/hu1/blob/master/images/lumalab1.png)
 Welcome to the Ionic Framework - Just Enough Wiki
 ==
 ##This content assumes the following
