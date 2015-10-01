@@ -6,6 +6,10 @@ Welcome to the Ionic Framework - Just Enough Wiki
 * You have a basic understanding of Javascript, See [CodeAcademy content](https://www.codecademy.com/tracks/javascript) to understand what the expected base is.
 * You have reviewed the Egghead.io Videos on [New to AngularJS? Start Learning Here](https://egghead.io/articles/new-to-angularjs-start-learning-here); there is additional free content available on the site but [New to AngularJS? Start Learning Here Series](https://egghead.io/articles/new-to-angularjs-start-learning-here) is the base I am assuming the reader has. I strongly encourage you to pay for the additional content if you intend on doing a lot of AngularJS development, it is a worthwhile investment.
 
+***
+There is a YouTube Channel with some content that will be updated periodically to augment the content provided here. [Click this link to Subscribe](http://bit.ly/1DQ96Fw)
+***
+
 ## The Content
 #### Build a Basic App
 * [1.1 Your First AngularJS Application](1.1-Your-First-AngularJS-Application)
