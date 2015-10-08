@@ -31,6 +31,9 @@ There is a YouTube Channel with some content that will be updated periodically t
 * [4.2 Modify Remote Services App To Support UI Router](4.2-Modify-Remote-Services-App-To-Support-UI-Router)
 * [4.3 An Approach to Authentication Flow with UI-Router](4.3-An-Approach-to-Authentication-Flow-with-UI-Router)
 
+#### Self-Evaluation One
+* [4.4 Self-Evaluation One](4.4-Self-Evaluation-1)
+
 #### Working with the Device & Plugins
 * [5.1 Introduction to Plugins - ActionSheet](5.1-Introduction-to-Plugins,-Using-ActionSheet)
 * [5.2 Using Plugins Together, ActionSheet & Camera](5.2-Using-Plugins-Together,-ActionSheet-&-Camera)
